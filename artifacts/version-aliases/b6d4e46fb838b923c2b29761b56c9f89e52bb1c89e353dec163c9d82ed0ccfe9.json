@@ -1,0 +1,1 @@
+{"appId":"com.haas.solitaire","digest":"sha256:5f9a24850d0f82e3f807afd6a96260d63eea764beb4b27006cd7c5b59e140b1f","platforms":["linux/amd64","linux/arm64"],"repository":"ghcr.io/alex-de-haas/solitaire","version":"0.4.1"}
