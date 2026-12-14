@@ -1,6 +1,6 @@
 ---
 created: 2026-07-13
-updated: 2026-11-04
+updated: 2026-12-14
 summary: A responsive draw-one Klondike solitaire game that runs in the browser and stores the current table locally.
 ---
 
@@ -19,6 +19,8 @@ Solitaire is a browser-based, draw-one Klondike game packaged as a Hosty runtime
 - The stock draws one card at a time. When it is empty, the waste can be recycled without a redeal limit.
 - Removing a tableau card or run automatically turns the newly exposed top card face up.
 - Moving all 52 cards to the foundations wins the game.
+- A deal earns one win. Undo and reload preserve the award. A new deal starts
+  with a fresh award even if the player reuses the same seed.
 
 ## Controls
 
