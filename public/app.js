@@ -588,7 +588,7 @@ function applyResult(result, successMessage = null) {
   ui.hintMs = 0;
   setMessage(successMessage || game.lastAction || "Move made.");
   if (previousStatus !== "won" && game.status === "won") {
-    recordWin();
+    if (result.firstWin) recordWin();
     ui.winMs = 0;
   }
   saveGame();

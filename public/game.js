@@ -72,6 +72,7 @@ export function snapshotGame(state) {
     schemaVersion: GAME_SCHEMA_VERSION,
     seed: normalizeSeed(state.seed),
     status: state.status,
+    winCounted: state.winCounted === true || state.status === "won",
     stock: state.stock.map(cloneCard),
     waste: state.waste.map(cloneCard),
     foundations: Object.fromEntries(SUITS.map((suit) => [suit.key, (state.foundations[suit.key] || []).map(cloneCard)])),
@@ -110,6 +111,7 @@ export function createGame(seed = randomSeed()) {
     schemaVersion: GAME_SCHEMA_VERSION,
     seed: normalizedSeed,
     status: "playing",
+    winCounted: false,
     stock: deck,
     waste: [],
     foundations: Object.fromEntries(SUITS.map((suit) => [suit.key, []])),
@@ -185,7 +187,9 @@ function transact(state, actionName, mutate) {
   next.moves = state.moves + 1;
   next.lastAction = actionName;
   next.status = isGameWon(next) ? "won" : "playing";
-  return { state: next, moved: true, error: null };
+  const firstWin = next.status === "won" && !next.winCounted;
+  if (firstWin) next.winCounted = true;
+  return { state: next, moved: true, firstWin, error: null };
 }
 
 function sourceCards(state, source) {
@@ -272,6 +276,8 @@ export function undoMove(state) {
   const history = state.history.slice(0, -1);
   const previous = state.history.at(-1);
   const restored = hydrateGame(previous, history);
+  // The award belongs to the whole deal, outside the undo history.
+  restored.winCounted ||= state.winCounted === true || state.status === "won";
   restored.lastAction = "Undo";
   return { state: restored, moved: true, error: null };
 }

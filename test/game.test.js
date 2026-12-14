@@ -168,6 +168,20 @@ test("moving the final kings detects a win", () => {
   assert.equal(validateGame(game), true);
 });
 
+test("a deal counts once across undo, reload and replay, independent of seed", () => {
+  const deal = () => arrangedGame({
+    foundations: { clubs: 12, diamonds: 13, hearts: 13, spades: 13 },
+    tableau: [["C13"]]
+  });
+  const first = autoMoveToFoundations(deal());
+  assert.equal(first.firstWin, true);
+  const undone = undoMove(deserializeGame(serializeGame(first.state))).state;
+  const replay = autoMoveToFoundations(deserializeGame(serializeGame(undone)));
+  assert.equal(replay.state.status, "won");
+  assert.equal(replay.firstWin, false);
+  assert.equal(autoMoveToFoundations(deal()).firstWin, true);
+});
+
 test("persistence restores valid games and rejects incompatible data", () => {
   const game = drawStock(createGame(81)).state;
   game.elapsedMs = 12345;
